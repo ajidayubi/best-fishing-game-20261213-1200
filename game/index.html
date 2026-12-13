@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mistmarrow Lake — The Bell Below the Water</title>
+<meta name="description" content="A complete fishing game on a misty lake: cast to the ripples, hook on the bell, fight the tension, fill the journal, sell the day at the stall.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="lake" width="1280" height="720" aria-label="Mistmarrow Lake fishing game"></canvas>
+
+  <header id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="hud-chip" id="hud-day">☀ Day 1</div>
+      <div class="hud-chip" id="hud-clock">06:00</div>
+      <div class="hud-chip sun-track"><div id="sun-fill"></div></div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-chip gold" id="hud-coins">🪙 0</div>
+      <div class="hud-chip" id="hud-catch">🐟 0 caught</div>
+      <div class="hud-chip" id="hud-journal">📖 0/18</div>
+      <button class="hud-btn" id="btn-log" title="Catch log (L)">Log</button>
+      <button class="hud-btn" id="btn-shop" title="Stall &amp; tackle (S)">Stall</button>
+      <button class="hud-btn" id="btn-sound" title="Sound (M)">🔊</button>
+    </div>
+  </header>
+
+  <nav id="spots" class="hidden" aria-label="Fishing spots"></nav>
+
+  <div id="bait-bar" class="hidden">
+    <span class="bait-label">Bait</span>
+    <div id="bait-list"></div>
+    <span class="bait-hint">B to swap</span>
+  </div>
+
+  <div id="prompt" class="hidden"></div>
+  <div id="toast" class="hidden"></div>
+
+  <section id="title-screen">
+    <div class="title-card">
+      <p class="title-kicker">A FISHING GAME IN ONE MISTY DAY</p>
+      <h1>MISTMARROW<br>LAKE</h1>
+      <p class="title-sub">The Bell Below the Water</p>
+      <p class="title-blurb">
+        A church bell drowned here a hundred years ago, and the fish learned to ring it.
+        Cast to the ripples, strike when the bobber bell sings, keep the line in the green
+        while the fish runs — then sell the day at the stall and come back tomorrow richer.
+      </p>
+      <button id="btn-start">🎣 &nbsp;Start Day 1</button>
+      <div class="howto">
+        <div><b>Mouse</b><span>aim the cast</span></div>
+        <div><b>Hold + release</b><span>Space / click to cast</span></div>
+        <div><b>Strike!</b><span>Space the instant it bites</span></div>
+        <div><b>Hold / ease</b><span>reel, but mind the tension</span></div>
+        <div><b>1 · 2 · 3</b><span>spots</span></div>
+        <div><b>B / L / S</b><span>bait · log · stall</span></div>
+      </div>
+      <p class="title-foot">18 species · 3 spots · 4 baits · tackle to upgrade · a journal to fill</p>
+    </div>
+  </section>
+
+  <section id="catch-card" class="hidden" aria-live="polite"></section>
+
+  <section id="panel" class="hidden" role="dialog" aria-modal="true">
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2 id="panel-title">Catch Log</h2>
+        <button id="panel-close" title="Close (Esc)">✕</button>
+      </div>
+      <div id="panel-body"></div>
+    </div>
+  </section>
+
+  <section id="day-end" class="hidden">
+    <div class="day-card">
+      <p class="title-kicker">THE LAMPS COME ON</p>
+      <h2 id="day-end-title">Day 1 is worth…</h2>
+      <div id="day-end-body"></div>
+      <button id="btn-next-day">🌅 &nbsp;Start the next day</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
